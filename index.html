@@ -1,374 +1,110 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مطعم النيل</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-  body{background:#fdf7f2;color:#33231a}
-  header{background:#c0392b;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-  header h1{font-size:22px}
-  header button{background:#fff;color:#c0392b;border:none;padding:8px 16px;border-radius:20px;cursor:pointer}
-  nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 5%;background:#fff;position:sticky;top:0;box-shadow:0 2px 8px rgba(0,0,0,.06);z-index:5}
-  nav button{border:1px solid #c0392b;background:#fff;color:#c0392b;padding:9px 16px;border-radius:25px;cursor:pointer;font-size:14px}
-  nav button.active{background:#c0392b;color:#fff}
-  main{padding:24px 5%;max-width:1150px;margin:auto}
-  .view{display:none}.view.active{display:block}
-  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-  input,select{padding:11px;border:1px solid #ccc;border-radius:10px;font-size:15px;width:100%}
-  .toolbar input{flex:1;min-width:180px;width:auto}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-  .card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
-  .card .emoji{font-size:42px}
-  .card h3{margin:6px 0 4px}.card p{color:#777;font-size:14px}
-  .price{color:#c0392b;font-weight:bold;font-size:18px;margin:8px 0}
-  .badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;color:#fff}
-  .ok{background:#25a55f}.no{background:#d64545}.low{background:#f39c12}.info{background:#2980b9}
-  .btn{background:#c0392b;color:#fff;border:none;padding:11px 20px;border-radius:10px;cursor:pointer;font-size:15px;width:100%}
-  .btn:disabled{background:#bbb;cursor:not-allowed}
-  .btn.small{width:auto;padding:7px 14px;font-size:13px;margin-inline-end:6px}
-  .btn.green{background:#25a55f}
-  table{width:100%;background:#fff;border-collapse:collapse;border-radius:14px;overflow:hidden}
-  th{background:#c0392b;color:#fff;padding:12px}td{padding:11px;text-align:center;border-bottom:1px solid #eee}
-  .form{background:#fff;border-radius:16px;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
-  .form h3{grid-column:1/-1;color:#c0392b}
-  .summary{background:#fff;border-radius:16px;padding:22px;margin-top:18px}
-  .summary h3{color:#c0392b;margin-bottom:12px}
-  .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #ddd}
-  .total{font-size:19px;font-weight:bold;color:#c0392b}
-  .empty{text-align:center;color:#888;padding:35px}
-  .login{max-width:430px;margin:40px auto;background:#fff;border-radius:20px;padding:30px;box-shadow:0 6px 25px rgba(0,0,0,.08)}
-  .login h2{text-align:center;color:#c0392b;margin-bottom:6px}
-  .login p{text-align:center;color:#888;margin-bottom:20px}
-  .login input{margin-bottom:12px}
-  .login .hint{background:#fdf7f2;border-radius:12px;padding:14px;font-size:13px;line-height:1.9;margin-top:16px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .stat{background:#fff;border-radius:16px;padding:22px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.05)}
-  .stat b{font-size:28px;color:#c0392b;display:block}
-  .alert{background:#fff3cd;border:1px solid #f39c12;border-radius:14px;padding:16px;margin-bottom:18px;line-height:1.9}
-  @media(max-width:600px){th,td{font-size:12px;padding:8px 4px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مطعم النيل</title>
+  <style>
+    :root{--p:#b82924;--bg:#faf5ef;--card:#fff;--t:#2c2420;--b:#ebe1d7;--ok:#1b8a4b;--w:#d97706;--e:#dc2626}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,sans-serif}
+    body{background:var(--bg);color:var(--t);padding-bottom:32px}
+    header{background:var(--p);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+    .wrap{max-width:900px;margin:16px auto;padding:0 12px}
+    .card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:12px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    input,select,button{padding:9px 12px;border:1px solid var(--b);border-radius:8px;font-size:.9rem}
+    button{background:var(--p);color:#fff;border:0;font-weight:700;cursor:pointer}
+    .g{background:var(--ok)}.w{background:var(--w)}.e{background:var(--e)}.o{background:#fff;color:var(--p);border:1px solid var(--p)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+    .item{background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px;text-align:center}
+    table{width:100%;border-collapse:collapse;min-width:480px}
+    th,td{padding:8px;border-bottom:1px solid var(--b);text-align:center}
+    th{background:var(--p);color:#fff}
+    .tw{overflow-x:auto}
+    #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--t);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:99}
+    .hide{display:none!important}
+  </style>
 </head>
 <body>
+  <header id="hdr" class="hide">
+    <b>🍽️ مطعم النيل</b>
+    <span id="who"></span>
+    <button class="o" onclick="logout()">خروج</button>
+  </header>
 
-<!-- شاشة تسجيل الدخول -->
-<div id="loginScreen">
-  <div class="login">
-    <h2>🍽️ مطعم النيل</h2>
-    <p>سجل دخولك عشان تكمل</p>
-    <input id="loginUser" placeholder="اسم المستخدم">
-    <input id="loginPass" type="password" placeholder="كلمة السر">
-    <button class="btn" onclick="login()">دخول</button>
-    <div style="height:10px"></div>
-    <button class="btn green" onclick="registerCustomer()">أنا زبون جديد، اعمل لي حساب</button>
-    <div class="hint">
-      <b>حسابات التجربة:</b><br>
-      المدير: manager / admin123<br>
-      الكاشير: cashier / cash123<br>
-      المخزن: store / store123<br>
-      المطبخ: kitchen / kitchen123<br>
-      زبون: ahmed / 1234
+  <div id="login" class="wrap" style="max-width:380px;margin-top:48px">
+    <div class="card" style="text-align:center">
+      <h2 style="color:var(--p);margin-bottom:10px">مطعم النيل</h2>
+      <div class="row" style="flex-direction:column">
+        <input id="u" placeholder="اسم المستخدم" style="width:100%">
+        <input id="p" type="password" placeholder="كلمة السر" style="width:100%">
+        <button onclick="login()" style="width:100%">دخول</button>
+      </div>
+      <p id="demo" style="font-size:.78rem;color:#666;margin-top:10px;line-height:1.7">
+        manager/admin123 • cashier/cash123 • store/store123 • kitchen/kitchen123 • ahmed/1234
+      </p>
+      <button class="o" style="margin-top:6px;font-size:.75rem" onclick="demo.classList.toggle('hide')">إخفاء/إظهار التجربة</button>
     </div>
   </div>
-</div>
 
-<!-- النظام بعد الدخول -->
-<div id="app" style="display:none">
-<header>
-  <h1>🍽️ مطعم النيل</h1>
-  <span id="whoami"></span>
-  <button onclick="logout()">تسجيل خروج</button>
-</header>
-<nav id="nav"></nav>
-<main>
+  <main id="app" class="wrap hide">
+    <div id="tabs" class="row" style="justify-content:flex-start;margin-bottom:12px"></div>
+    <div id="view"></div>
+  </main>
 
-<div id="dashboard" class="view">
-  <div class="stats" id="stats"></div>
-</div>
+  <div id="toast"></div>
+  <script>
+    const USERS=[['manager','admin123','manager','المدير'],['cashier','cash123','cashier','الكاشير'],['store','store123','store','أمين المخزن'],['kitchen','kitchen123','kitchen','قسم المطبخ'],['ahmed','1234','customer','أحمد']];
+    const DEF=[{id:1,n:'شية ضأن',c:'مشويات',p:18000,q:15,e:'🥩'},{id:2,n:'سمك مقلي',c:'أسماك',p:15000,q:1,e:'🐟'},{id:3,n:'عصير مانجو',c:'عصائر',p:4000,q:58,e:'🥭'},{id:4,n:'كنافة',c:'حلويات',p:6000,q:9,e:'🍮'}];
+    let menu=JSON.parse(localStorage.getItem('m_menu'))||DEF,orders=JSON.parse(localStorage.getItem('m_ord'))||[],pos=JSON.parse(localStorage.getItem('m_pos'))||[],me=null,tab='',cart=[];
+    const save=()=>{localStorage.setItem('m_menu',JSON.stringify(menu));localStorage.setItem('m_ord',JSON.stringify(orders));localStorage.setItem('m_pos',JSON.stringify(pos))};
+    const toast=m=>{toastEl.textContent=m;toastEl.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.style.display='none',2400)};
+    const toastEl=document.getElementById('toast');
 
-<div id="customer" class="view">
-  <div class="toolbar">
-    <input id="search" placeholder="فتش عن أكلة..." oninput="renderCustomer()">
-    <select id="filter" onchange="renderCustomer()" style="width:auto">
-      <option value="all">كل الأصناف</option>
-      <option value="available">المتوفرة بس</option>
-      <option value="unavailable">الخلصت اليوم</option>
-    </select>
-  </div>
-  <div class="grid" id="customerGrid"></div>
-  <div class="summary">
-    <h3>🛒 تفاصيل طلبك</h3>
-    <div id="cartItems"><p class="empty">لسه ما اخترت حاجة</p></div>
-    <div class="row total"><span>الإجمالي</span><span id="cartTotal">0 جنيه</span></div>
-    <div class="form" style="box-shadow:none;padding:16px 0 0">
-      <input id="custPhone" placeholder="رقم تلفونك">
-      <select id="orderType">
-        <option value="توصيل">توصيل</option>
-        <option value="استلام من المطعم">استلام من المطعم</option>
-        <option value="طاولة في المطعم">طاولة في المطعم</option>
-      </select>
-      <input id="custAddress" placeholder="عنوان التوصيل أو رقم الطاولة">
-      <select id="payMethod">
-        <option value="بنكك">الدفع بنكك</option>
-        <option value="كاش">كاش</option>
-      </select>
-      <input id="custNotes" placeholder="ملاحظات، مثال: بدون شطة">
-    </div>
-    <button class="btn" onclick="placeOrder()">تأكيد الطلب</button>
-  </div>
-</div>
+    function login(){const f=USERS.find(x=>x[0]===u.value.trim()&&x[1]===p.value.trim());if(!f)return toast('بيانات غير صحيحة');me={u:f[0],role:f[2],name:f[3]};login.classList.add('hide');hdr.classList.remove('hide');app.classList.remove('hide');who.textContent='أهلاً، '+me.name;initTabs()}
+    function logout(){me=null;cart=[];hdr.classList.add('hide');app.classList.add('hide');login.classList.remove('hide')}
 
-<div id="myorders" class="view"><div id="myOrdersList"></div></div>
+    function initTabs(){
+      const T={customer:[['menu','المنيو'],['my','طلباتي']],kitchen:[['ord','الطلبات']],store:[['inv','المخزن']],cashier:[['pos','نقطة البيع'],['ord','الطلبات']],manager:[['dash','المدير'],['menu','المنيو'],['inv','المخزن'],['pos','نقطة البيع'],['ord','الطلبات']]};
+      const list=T[me.role];tab=list[0][0];
+      tabs.innerHTML=list.map(([k,l])=>`<button class="${k===tab?'':'o'}" onclick="go('${k}')">${l}</button>`).join('');
+      draw();
+    }
+    const go=k=>{tab=k;initTabs()};
 
-<div id="stock" class="view">
-  <div id="stockAlerts"></div>
-  <div class="form">
-    <h3>➕ إضافة صنف جديد للمنيو</h3>
-    <input id="newName" placeholder="اسم الصنف">
-    <input id="newCat" placeholder="التصنيف، مثال: مشويات">
-    <input id="newPrice" type="number" placeholder="السعر بالجنيه">
-    <input id="newQty" type="number" placeholder="الكمية المتاحة اليوم">
-    <button class="btn" onclick="addItem()">ضيف للمنيو</button>
-  </div>
-  <table>
-    <tr><th>الصنف</th><th>التصنيف</th><th>السعر</th><th>الكمية</th><th>الحالة</th><th>تزويد المخزون</th></tr>
-    <tbody id="stockTable"></tbody>
-  </table>
-</div>
-
-<div id="pos" class="view">
-  <div class="toolbar">
-    <select id="posItem" style="flex:1;width:auto"></select>
-    <input id="posQty" type="number" value="1" min="1" style="width:90px">
-    <button class="btn" style="width:auto" onclick="sell()">بيع</button>
-  </div>
-  <div class="summary">
-    <h3>🧾 مبيعات اليوم</h3>
-    <div id="salesList"><p class="empty">لسه ما في بيع اليوم</p></div>
-    <div class="row total"><span>إجمالي المبيعات</span><span id="salesTotal">0 جنيه</span></div>
-  </div>
-</div>
-
-<div id="orders" class="view"><div id="ordersList"></div></div>
-
-</main>
-</div>
-
-<script>
-const staff = [
-  {user:'manager', pass:'admin123', role:'manager', name:'المدير'},
-  {user:'cashier', pass:'cash123', role:'cashier', name:'الكاشير'},
-  {user:'store', pass:'store123', role:'store', name:'بتاع المخزن'},
-  {user:'kitchen', pass:'kitchen123', role:'kitchen', name:'بتاع المطبخ'},
-  {user:'ahmed', pass:'1234', role:'customer', name:'أحمد'}
-];
-let customers = JSON.parse(localStorage.getItem('nileCustomers')) || [];
-let items = JSON.parse(localStorage.getItem('nileMenu2')) || [
-  {id:1,name:'شية ضأن',cat:'مشويات',emoji:'🍖',price:18000,qty:20},
-  {id:2,name:'فراخ مشوي',cat:'مشويات',emoji:'🍗',price:14000,qty:25},
-  {id:3,name:'فتة فول',cat:'فطور',emoji:'🫘',price:5000,qty:50},
-  {id:4,name:'بيتزا خضار',cat:'بيتزا',emoji:'🍕',price:16000,qty:0},
-  {id:5,name:'سمك مقلي',cat:'أسماك',emoji:'🐟',price:15000,qty:4},
-  {id:6,name:'عصير مانجو',cat:'عصائر',emoji:'🥭',price:4000,qty:60},
-  {id:7,name:'عصير فراولة',cat:'عصائر',emoji:'🍓',price:4500,qty:0},
-  {id:8,name:'كنافة',cat:'حلويات',emoji:'🍮',price:6000,qty:12}
-];
-let orders = JSON.parse(localStorage.getItem('nileOrders')) || [];
-let sales = JSON.parse(localStorage.getItem('nileSales')) || [];
-let cart = [], currentUser = null;
-
-const pages = {
-  dashboard:'لوحة المدير', customer:'المنيو', myorders:'طلباتي',
-  stock:'المخزن والأصناف', pos:'نقطة البيع', orders:'الطلبات'
-};
-const permissions = {
-  manager:['dashboard','customer','stock','pos','orders'],
-  cashier:['pos','orders'],
-  store:['stock'],
-  kitchen:['orders'],
-  customer:['customer','myorders']
-};
-
-function save(){
-  localStorage.setItem('nileMenu2', JSON.stringify(items));
-  localStorage.setItem('nileOrders', JSON.stringify(orders));
-  localStorage.setItem('nileSales', JSON.stringify(sales));
-  localStorage.setItem('nileCustomers', JSON.stringify(customers));
-}
-function login(){
-  const u=document.getElementById('loginUser').value.trim();
-  const p=document.getElementById('loginPass').value;
-  const found=[...staff,...customers].find(x=>x.user===u && x.pass===p);
-  if(!found) return alert('اسم المستخدم أو كلمة السر غلط');
-  currentUser=found;
-  document.getElementById('loginScreen').style.display='none';
-  document.getElementById('app').style.display='block';
-  document.getElementById('whoami').textContent='أهلاً '+found.name;
-  buildNav(); renderAll();
-}
-function registerCustomer(){
-  const u=document.getElementById('loginUser').value.trim();
-  const p=document.getElementById('loginPass').value;
-  if(!u||!p) return alert('اكتب اسم مستخدم وكلمة سر أول، وبعدها دوس الزر ده');
-  if([...staff,...customers].some(x=>x.user===u)) return alert('الاسم ده مستخدم، اختر غيرو');
-  customers.push({user:u,pass:p,role:'customer',name:u});
-  save(); alert('اتعمل حسابك، هسي دوس دخول');
-}
-function logout(){ location.reload(); }
-function buildNav(){
-  const allowed=permissions[currentUser.role];
-  document.getElementById('nav').innerHTML=allowed.map((id,i)=>
-    `<button class="${i===0?'active':''}" onclick="show('${id}',this)">${pages[id]}</button>`).join('');
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById(allowed[0]).classList.add('active');
-}
-function show(id,btn){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
-}
-function status(m){
-  if(m.qty===0) return '<span class="badge no">خلص اليوم</span>';
-  if(m.qty<=5) return '<span class="badge low">باقي '+m.qty+' بس</span>';
-  return '<span class="badge ok">متوفر</span>';
-}
-function renderDashboard(){
-  const revenue=sales.reduce((s,x)=>s+x.total,0)+orders.filter(o=>o.paid).reduce((s,o)=>s+o.total,0);
-  document.getElementById('stats').innerHTML=`
-    <div class="stat"><b>${revenue.toLocaleString()}</b>إيراد اليوم بالجنيه</div>
-    <div class="stat"><b>${orders.length}</b>طلبات اليوم</div>
-    <div class="stat"><b>${orders.filter(o=>o.status!=='اتسلم').length}</b>طلبات لسه شغالة</div>
-    <div class="stat"><b>${items.filter(m=>m.qty<=5).length}</b>أصناف قربت تخلص أو خلصت</div>`;
-}
-function renderCustomer(){
-  const q=document.getElementById('search').value;
-  const f=document.getElementById('filter').value;
-  const list=items.filter(m=>m.name.includes(q) &&
-    (f==='all'||(f==='available'&&m.qty>0)||(f==='unavailable'&&m.qty===0)));
-  document.getElementById('customerGrid').innerHTML=list.length?list.map(m=>`
-    <div class="card"><div class="emoji">${m.emoji||'🍽️'}</div>
-    <h3>${m.name}</h3><p>${m.cat}</p>
-    <div class="price">${m.price.toLocaleString()} جنيه</div>${status(m)}
-    <div style="height:12px"></div>
-    <button class="btn" ${m.qty===0?'disabled':''} onclick="addToCart(${m.id})">
-    ${m.qty===0?'خلص اليوم':'ضيف للطلب'}</button></div>`).join('')
-    :'<p class="empty">ما لقينا صنف بالاسم ده</p>';
-}
-function addToCart(id){
-  const m=items.find(x=>x.id===id);
-  const inCart=cart.find(x=>x.id===id);
-  if(inCart){ if(inCart.qty>=m.qty) return alert('دي كل الكمية المتوفرة اليوم'); inCart.qty++; }
-  else cart.push({id:m.id,name:m.name,price:m.price,qty:1});
-  renderCart();
-}
-function renderCart(){
-  document.getElementById('cartItems').innerHTML=cart.length?cart.map(c=>`
-    <div class="row"><span>${c.name} × ${c.qty}</span>
-    <span>${(c.price*c.qty).toLocaleString()} جنيه</span></div>`).join('')
-    :'<p class="empty">لسه ما اخترت حاجة</p>';
-  document.getElementById('cartTotal').textContent=
-    cart.reduce((s,c)=>s+c.price*c.qty,0).toLocaleString()+' جنيه';
-}
-function placeOrder(){
-  const phone=document.getElementById('custPhone').value;
-  if(!cart.length) return alert('اختر أكلة أول');
-  if(!phone) return alert('اكتب رقم تلفونك');
-  cart.forEach(c=>{ items.find(m=>m.id===c.id).qty-=c.qty; });
-  orders.push({customer:currentUser.user,name:currentUser.name,phone,
-    type:document.getElementById('orderType').value,
-    address:document.getElementById('custAddress').value,
-    notes:document.getElementById('custNotes').value,
-    pay:document.getElementById('payMethod').value,
-    items:[...cart],status:'جديد',paid:false,
-    total:cart.reduce((s,c)=>s+c.price*c.qty,0)});
-  cart=[]; save(); renderAll();
-  alert('طلبك وصل المطبخ، تابعه من صفحة طلباتي');
-}
-function orderCard(o,i,buttons){
-  return `<div class="summary">
-    <h3>طلب رقم ${i+1}: ${o.name}
-    <span class="badge ${o.status==='جديد'?'low':'ok'}">${o.status}</span>
-    <span class="badge ${o.paid?'ok':'no'}">${o.paid?'اتدفع':'ما اتدفع'}</span></h3>
-    <p>📞 ${o.phone} | ${o.type} ${o.address?'| 📍 '+o.address:''} | 💳 ${o.pay}</p>
-    ${o.notes?'<p>📝 '+o.notes+'</p>':''}
-    ${o.items.map(c=>`<div class="row"><span>${c.name} × ${c.qty}</span>
-      <span>${(c.price*c.qty).toLocaleString()} جنيه</span></div>`).join('')}
-    <div class="row total"><span>الإجمالي</span><span>${o.total.toLocaleString()} جنيه</span></div>
-    <div style="height:10px"></div>${buttons}</div>`;
-}
-function renderOrders(){
-  const role=currentUser.role;
-  document.getElementById('ordersList').innerHTML=orders.length?orders.map((o,i)=>{
-    let btns='';
-    if(role==='kitchen'||role==='manager')
-      btns+=`<button class="btn small" onclick="nextStatus(${i})">الحالة البعدها ←</button>`;
-    if((role==='cashier'||role==='manager')&&!o.paid)
-      btns+=`<button class="btn small green" onclick="markPaid(${i})">استلمت الدفع ✓</button>`;
-    return orderCard(o,i,btns);
-  }).join(''):'<p class="empty">لسه ما جات طلبات</p>';
-  const mine=orders.map((o,i)=>[o,i]).filter(([o])=>o.customer===currentUser.user);
-  document.getElementById('myOrdersList').innerHTML=mine.length?
-    mine.map(([o,i])=>orderCard(o,i,'')).join('')
-    :'<p class="empty">لسه ما طلبت حاجة، امشي للمنيو</p>';
-}
-function nextStatus(i){
-  const flow=['جديد','بيتحضر','جاهز','اتسلم'];
-  const cur=flow.indexOf(orders[i].status);
-  if(cur<flow.length-1) orders[i].status=flow[cur+1];
-  save(); renderAll();
-}
-function markPaid(i){ orders[i].paid=true; save(); renderAll(); }
-function renderStock(){
-  const out=items.filter(m=>m.qty===0), low=items.filter(m=>m.qty>0&&m.qty<=5);
-  document.getElementById('stockAlerts').innerHTML=(out.length||low.length)?`
-    <div class="alert"><b>⚠️ تنبيهات المخزن</b><br>
-    ${out.length?'خلصت خالص: '+out.map(m=>m.name).join('، ')+'<br>':''}
-    ${low.length?'قربت تخلص: '+low.map(m=>m.name+' (باقي '+m.qty+')').join('، '):''}
-    </div>`:'';
-  document.getElementById('stockTable').innerHTML=items.map(m=>`
-    <tr><td>${m.emoji||''} ${m.name}</td><td>${m.cat}</td>
-    <td>${m.price.toLocaleString()}</td><td>${m.qty}</td><td>${status(m)}</td>
-    <td><button class="btn small green" onclick="restock(${m.id})">+ زوّد 10</button></td></tr>`).join('');
-  document.getElementById('posItem').innerHTML=items.filter(m=>m.qty>0).map(m=>
-    `<option value="${m.id}">${m.name} - ${m.price.toLocaleString()} جنيه (باقي ${m.qty})</option>`).join('');
-}
-function restock(id){
-  items.find(m=>m.id===id).qty+=10;
-  save(); renderAll();
-}
-function addItem(){
-  const name=document.getElementById('newName').value;
-  const price=+document.getElementById('newPrice').value;
-  const qty=+document.getElementById('newQty').value;
-  if(!name||!price) return alert('اكتب اسم الصنف وسعرو على الأقل');
-  items.push({id:Date.now(),name,emoji:'🍽️',
-    cat:document.getElementById('newCat').value||'عام',price,qty});
-  save(); renderAll(); alert('اتضاف '+name+' للمنيو');
-}
-function sell(){
-  const id=+document.getElementById('posItem').value;
-  const qty=+document.getElementById('posQty').value;
-  const m=items.find(x=>x.id===id);
-  if(!m||qty<1) return;
-  if(qty>m.qty) return alert('الكمية أكبر من المتاح اليوم');
-  m.qty-=qty;
-  sales.push({name:m.name,qty,total:m.price*qty});
-  save(); renderAll();
-}
-function renderSales(){
-  document.getElementById('salesList').innerHTML=sales.length?sales.map(s=>`
-    <div class="row"><span>${s.name} × ${s.qty}</span>
-    <span>${s.total.toLocaleString()} جنيه</span></div>`).join('')
-    :'<p class="empty">لسه ما في بيع اليوم</p>';
-  document.getElementById('salesTotal').textContent=
-    sales.reduce((s,x)=>s+x.total,0).toLocaleString()+' جنيه';
-}
-function renderAll(){
-  renderDashboard(); renderCustomer(); renderCart();
-  renderStock(); renderSales(); renderOrders();
-}
-</script>
+    function draw(){
+      if(tab==='menu'){
+        const total=cart.reduce((s,x)=>s+x.p*x.q,0);
+        view.innerHTML=`<div class="grid">${menu.map(i=>`<div class="item"><div style="font-size:2rem">${i.e}</div><b>${i.n}</b><div>${i.p.toLocaleString()} ج</div><small>متوفر: ${i.q}</small><br><button ${i.q<1?'disabled':''} onclick="add(${i.id})" style="margin-top:6px;width:100%">أضف</button></div>`).join('')}</div>
+        <div class="card"><b>السلة (${total.toLocaleString()} ج)</b>${cart.map(c=>`<div class="row"><span>${c.n} × ${c.q}</span><button class="e" onclick="cart=cart.filter(x=>x.id!==${c.id});draw()">×</button></div>`).join('')}
+        <div class="row" style="margin-top:8px"><input id="ph" placeholder="رقم الهاتف"><select id="pm"><option>بنكك</option><option>كاش</option></select><input id="no" placeholder="ملاحظات"><button class="g" onclick="sendOrd()">تأكيد الطلب</button></div></div>`;
+      }else if(tab==='my'||tab==='ord'){
+        const list=tab==='my'?orders.filter(o=>o.u===me.u):orders;
+        view.innerHTML=list.length?list.map(o=>`<div class="card"><div class="row"><b>#${o.id} - ${o.name}</b><span>${o.st} | ${o.paid?'مدفوع':'غير مدفوع'}</span></div><small>${o.ph} • ${o.pm} • ${o.no||''}</small><div>${o.items.map(i=>`${i.n}×${i.q}`).join('، ')} — <b>${o.total.toLocaleString()} ج</b></div>
+        ${tab==='ord'?`<div class="row" style="justify-content:flex-start;margin-top:8px">${(me.role==='kitchen'||me.role==='manager')&&o.st!=='تم التسليم'?`<button onclick="nextSt(${o.id})">الحالة التالية</button>`:''}${(me.role==='cashier'||me.role==='manager')&&!o.paid?`<button class="g" onclick="pay(${o.id})">تأكيد الدفع</button>`:''}</div>`:''}</div>`).join(''):'<div class="card">لا توجد طلبات</div>';
+      }else if(tab==='inv'){
+        const low=menu.filter(m=>m.q<=3).map(m=>`${m.n}(${m.q})`).join('، ');
+        view.innerHTML=`${low?`<div class="card" style="background:#fff7ed">⚠️ تنبيه: ${low}</div>`:''}
+        <div class="card row"><input id="nn" placeholder="الصنف"><input id="nc" placeholder="التصنيف"><input id="np" type="number" placeholder="السعر"><input id="nq" type="number" placeholder="الكمية"><button onclick="addM()">إضافة</button></div>
+        <div class="card tw"><table><tr><th>الصنف</th><th>السعر</th><th>الكمية</th><th>إجراء</th></tr>${menu.map(m=>`<tr><td>${m.e} ${m.n}</td><td>${m.p.toLocaleString()}</td><td>${m.q}</td><td class="row" style="justify-content:center"><button class="g" onclick="chg(${m.id},10)">+10</button><button class="w" onclick="editP(${m.id})">سعر</button><button class="e" onclick="delM(${m.id})">حذف</button></td></tr>`).join('')}</table></div>`;
+      }else if(tab==='pos'){
+        const tot=pos.reduce((s,x)=>s+x.t,0);
+        view.innerHTML=`<div class="card row"><select id="pi">${menu.map(m=>`<option value="${m.id}">${m.n} (${m.p})</option>`).join('')}</select><input id="pq" type="number" value="1" min="1" style="width:80px"><button class="g" onclick="sell()">بيع</button></div>
+        <div class="card"><b>مبيعات اليوم: ${tot.toLocaleString()} ج</b>${pos.map(s=>`<div class="row"><span>${s.n}×${s.q}</span><span>${s.t.toLocaleString()}</span></div>`).join('')}</div>`;
+      }else if(tab==='dash'){
+        const rev=orders.reduce((s,o)=>s+o.total,0)+pos.reduce((s,x)=>s+x.t,0);
+        view.innerHTML=`<div class="grid"><div class="card"><b>${rev.toLocaleString()}</b><div>إيراد اليوم</div></div><div class="card"><b>${orders.length}</b><div>الطلبات</div></div><div class="card"><b>${menu.filter(m=>m.q<=3).length}</b><div>منخفض المخزن</div></div></div>`;
+      }
+    }
+    const add=id=>{const m=menu.find(x=>x.id===id),c=cart.find(x=>x.id===id);if(c){if(c.q>=m.q)return toast('نفدت الكمية');c.q++}else cart.push({id:m.id,n:m.n,p:m.p,q:1});draw();toast('تمت الإضافة')};
+    function sendOrd(){if(!cart.length||!ph.value.trim())return toast('اختر أصنافاً وأدخل الهاتف');cart.forEach(c=>{const m=menu.find(x=>x.id===c.id);m.q=Math.max(0,m.q-c.q)});orders.unshift({id:orders.length+1,u:me.u,name:me.name,ph:ph.value.trim(),pm:pm.value,no:no.value.trim(),items:[...cart],total:cart.reduce((s,x)=>s+x.p*x.q,0),st:'جديد',paid:false});cart=[];save();toast('وصل الطلب للمطبخ');go(me.role==='customer'?'my':'ord')}
+    const nextSt=id=>{const o=orders.find(x=>x.id===id),f=['جديد','قيد التجهيز','جاهز','تم التسليم'];o.st=f[Math.min(3,f.indexOf(o.st)+1)];save();draw()};
+    const pay=id=>{orders.find(x=>x.id===id).paid=true;save();draw()};
+    const addM=()=>{if(!nn.value.trim()||!+np.value)return;menu.push({id:Date.now(),n:nn.value.trim(),c:nc.value.trim()||'عام',p:+np.value,q:+nq.value||0,e:'🍽️'});save();draw();toast('تمت الإضافة')};
+    const chg=(id,d)=>{const m=menu.find(x=>x.id===id);m.q=Math.max(0,m.q+d);save();draw()};
+    const editP=id=>{const m=menu.find(x=>x.id===id),v=prompt('السعر الجديد:',m.p);if(v&&+v>0){m.p=+v;save();draw()}};
+    const delM=id=>{menu=menu.filter(x=>x.id!==id);save();draw()};
+    function sell(){const m=menu.find(x=>x.id===+pi.value),q=+pq.value;if(!q||m.q<q)return toast('كمية غير كافية');m.q-=q;const e=pos.find(x=>x.id===m.id);if(e){e.q+=q;e.t+=m.p*q}else pos.push({id:m.id,n:m.n,q,t:m.p*q});save();draw();toast('تم البيع')}
+  </script>
 </body>
 </html>
