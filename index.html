@@ -8,7 +8,7 @@
     :root{--p:#b82924;--bg:#faf5ef;--card:#fff;--t:#2c2420;--b:#ebe1d7;--ok:#1b8a4b;--w:#d97706;--e:#dc2626}
     *{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,sans-serif}
     body{background:var(--bg);color:var(--t);padding-bottom:32px}
-    header{background:var(--p);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+    header{background:var(--p);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
     .wrap{max-width:900px;margin:16px auto;padding:0 12px}
     .card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:12px}
     .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
@@ -21,7 +21,7 @@
     th,td{padding:8px;border-bottom:1px solid var(--b);text-align:center}
     th{background:var(--p);color:#fff}
     .tw{overflow-x:auto}
-    #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--t);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:99}
+    #toastBox{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--t);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:99}
     .hide{display:none!important}
   </style>
 </head>
@@ -29,54 +29,61 @@
   <header id="hdr" class="hide">
     <b>🍽️ مطعم النيل</b>
     <span id="who"></span>
-    <button class="o" onclick="logout()">خروج</button>
+    <button class="o" onclick="doLogout()">خروج</button>
   </header>
 
-  <div id="login" class="wrap" style="max-width:380px;margin-top:48px">
+  <div id="loginBox" class="wrap" style="max-width:380px;margin-top:48px">
     <div class="card" style="text-align:center">
       <h2 style="color:var(--p);margin-bottom:10px">مطعم النيل</h2>
       <div class="row" style="flex-direction:column">
         <input id="u" placeholder="اسم المستخدم" style="width:100%">
         <input id="p" type="password" placeholder="كلمة السر" style="width:100%">
-        <button onclick="login()" style="width:100%">دخول</button>
+        <button onclick="doLogin()" style="width:100%">دخول</button>
       </div>
-      <p id="demo" style="font-size:.78rem;color:#666;margin-top:10px;line-height:1.7">
+      <p id="demoBox" style="font-size:.78rem;color:#666;margin-top:10px;line-height:1.7">
         manager/admin123 • cashier/cash123 • store/store123 • kitchen/kitchen123 • ahmed/1234
       </p>
-      <button class="o" style="margin-top:6px;font-size:.75rem" onclick="demo.classList.toggle('hide')">إخفاء/إظهار التجربة</button>
+      <button class="o" style="margin-top:6px;font-size:.75rem" onclick="document.getElementById('demoBox').classList.toggle('hide')">إخفاء/إظهار التجربة</button>
     </div>
   </div>
 
-  <main id="app" class="wrap hide">
-    <div id="tabs" class="row" style="justify-content:flex-start;margin-bottom:12px"></div>
-    <div id="view"></div>
+  <main id="appBox" class="wrap hide">
+    <div id="tabsBox" class="row" style="justify-content:flex-start;margin-bottom:12px"></div>
+    <div id="viewBox"></div>
   </main>
 
-  <div id="toast"></div>
+  <div id="toastBox"></div>
   <script>
     const USERS=[['manager','admin123','manager','المدير'],['cashier','cash123','cashier','الكاشير'],['store','store123','store','أمين المخزن'],['kitchen','kitchen123','kitchen','قسم المطبخ'],['ahmed','1234','customer','أحمد']];
     const DEF=[{id:1,n:'شية ضأن',c:'مشويات',p:18000,q:15,e:'🥩'},{id:2,n:'سمك مقلي',c:'أسماك',p:15000,q:1,e:'🐟'},{id:3,n:'عصير مانجو',c:'عصائر',p:4000,q:58,e:'🥭'},{id:4,n:'كنافة',c:'حلويات',p:6000,q:9,e:'🍮'}];
-    let menu=JSON.parse(localStorage.getItem('m_menu'))||DEF,orders=JSON.parse(localStorage.getItem('m_ord'))||[],pos=JSON.parse(localStorage.getItem('m_pos'))||[],me=null,tab='',cart=[];
+    let menu=JSON.parse(localStorage.getItem('m_menu'))||DEF,orders=JSON.parse(localStorage.getItem('m_ord'))||[],pos=JSON.parse(localStorage.getItem('m_pos'))||[],me=null,tab='',cart=[],toastTimer=null;
+    const $=id=>document.getElementById(id);
     const save=()=>{localStorage.setItem('m_menu',JSON.stringify(menu));localStorage.setItem('m_ord',JSON.stringify(orders));localStorage.setItem('m_pos',JSON.stringify(pos))};
-    const toast=m=>{toastEl.textContent=m;toastEl.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.style.display='none',2400)};
-    const toastEl=document.getElementById('toast');
+    const toast=m=>{const el=$('toastBox');el.textContent=m;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2400)};
 
-    function login(){const f=USERS.find(x=>x[0]===u.value.trim()&&x[1]===p.value.trim());if(!f)return toast('بيانات غير صحيحة');me={u:f[0],role:f[2],name:f[3]};login.classList.add('hide');hdr.classList.remove('hide');app.classList.remove('hide');who.textContent='أهلاً، '+me.name;initTabs()}
-    function logout(){me=null;cart=[];hdr.classList.add('hide');app.classList.add('hide');login.classList.remove('hide')}
+    function doLogin(){
+      const f=USERS.find(x=>x[0]===$('u').value.trim()&&x[1]===$('p').value.trim());
+      if(!f)return toast('بيانات غير صحيحة');
+      me={u:f[0],role:f[2],name:f[3]};
+      $('loginBox').classList.add('hide');$('hdr').classList.remove('hide');$('appBox').classList.remove('hide');
+      $('who').textContent='أهلاً، '+me.name;initTabs();
+    }
+    function doLogout(){me=null;cart=[];$('hdr').classList.add('hide');$('appBox').classList.add('hide');$('loginBox').classList.remove('hide')}
 
     function initTabs(){
       const T={customer:[['menu','المنيو'],['my','طلباتي']],kitchen:[['ord','الطلبات']],store:[['inv','المخزن']],cashier:[['pos','نقطة البيع'],['ord','الطلبات']],manager:[['dash','المدير'],['menu','المنيو'],['inv','المخزن'],['pos','نقطة البيع'],['ord','الطلبات']]};
-      const list=T[me.role];tab=list[0][0];
-      tabs.innerHTML=list.map(([k,l])=>`<button class="${k===tab?'':'o'}" onclick="go('${k}')">${l}</button>`).join('');
+      const list=T[me.role];if(!tab||!list.some(x=>x[0]===tab))tab=list[0][0];
+      $('tabsBox').innerHTML=list.map(([k,l])=>`<button class="${k===tab?'':'o'}" onclick="go('${k}')">${l}</button>`).join('');
       draw();
     }
     const go=k=>{tab=k;initTabs()};
 
     function draw(){
+      const view=$('viewBox');
       if(tab==='menu'){
         const total=cart.reduce((s,x)=>s+x.p*x.q,0);
         view.innerHTML=`<div class="grid">${menu.map(i=>`<div class="item"><div style="font-size:2rem">${i.e}</div><b>${i.n}</b><div>${i.p.toLocaleString()} ج</div><small>متوفر: ${i.q}</small><br><button ${i.q<1?'disabled':''} onclick="add(${i.id})" style="margin-top:6px;width:100%">أضف</button></div>`).join('')}</div>
-        <div class="card"><b>السلة (${total.toLocaleString()} ج)</b>${cart.map(c=>`<div class="row"><span>${c.n} × ${c.q}</span><button class="e" onclick="cart=cart.filter(x=>x.id!==${c.id});draw()">×</button></div>`).join('')}
+        <div class="card"><b>السلة (${total.toLocaleString()} ج)</b>${cart.map(c=>`<div class="row"><span>${c.n} × ${c.q}</span><button class="e" onclick="delCart(${c.id})">×</button></div>`).join('')}
         <div class="row" style="margin-top:8px"><input id="ph" placeholder="رقم الهاتف"><select id="pm"><option>بنكك</option><option>كاش</option></select><input id="no" placeholder="ملاحظات"><button class="g" onclick="sendOrd()">تأكيد الطلب</button></div></div>`;
       }else if(tab==='my'||tab==='ord'){
         const list=tab==='my'?orders.filter(o=>o.u===me.u):orders;
@@ -97,14 +104,16 @@
       }
     }
     const add=id=>{const m=menu.find(x=>x.id===id),c=cart.find(x=>x.id===id);if(c){if(c.q>=m.q)return toast('نفدت الكمية');c.q++}else cart.push({id:m.id,n:m.n,p:m.p,q:1});draw();toast('تمت الإضافة')};
-    function sendOrd(){if(!cart.length||!ph.value.trim())return toast('اختر أصنافاً وأدخل الهاتف');cart.forEach(c=>{const m=menu.find(x=>x.id===c.id);m.q=Math.max(0,m.q-c.q)});orders.unshift({id:orders.length+1,u:me.u,name:me.name,ph:ph.value.trim(),pm:pm.value,no:no.value.trim(),items:[...cart],total:cart.reduce((s,x)=>s+x.p*x.q,0),st:'جديد',paid:false});cart=[];save();toast('وصل الطلب للمطبخ');go(me.role==='customer'?'my':'ord')}
+    const delCart=id=>{cart=cart.filter(x=>x.id!==id);draw()};
+    function sendOrd(){const ph=$('ph').value.trim();if(!cart.length||!ph)return toast('اختر أصنافاً وأدخل الهاتف');cart.forEach(c=>{const m=menu.find(x=>x.id===c.id);m.q=Math.max(0,m.q-c.q)});orders.unshift({id:orders.length+1,u:me.u,name:me.name,ph,pm:$('pm').value,no:$('no').value.trim(),items:[...cart],total:cart.reduce((s,x)=>s+x.p*x.q,0),st:'جديد',paid:false});cart=[];save();toast('وصل الطلب للمطبخ');go(me.role==='customer'?'my':'ord')}
     const nextSt=id=>{const o=orders.find(x=>x.id===id),f=['جديد','قيد التجهيز','جاهز','تم التسليم'];o.st=f[Math.min(3,f.indexOf(o.st)+1)];save();draw()};
     const pay=id=>{orders.find(x=>x.id===id).paid=true;save();draw()};
-    const addM=()=>{if(!nn.value.trim()||!+np.value)return;menu.push({id:Date.now(),n:nn.value.trim(),c:nc.value.trim()||'عام',p:+np.value,q:+nq.value||0,e:'🍽️'});save();draw();toast('تمت الإضافة')};
+    const addM=()=>{if(!$('nn').value.trim()||!+$('np').value)return;menu.push({id:Date.now(),n:$('nn').value.trim(),c:$('nc').value.trim()||'عام',p:+$('np').value,q:+$('nq').value||0,e:'🍽️'});save();draw();toast('تمت الإضافة')};
     const chg=(id,d)=>{const m=menu.find(x=>x.id===id);m.q=Math.max(0,m.q+d);save();draw()};
     const editP=id=>{const m=menu.find(x=>x.id===id),v=prompt('السعر الجديد:',m.p);if(v&&+v>0){m.p=+v;save();draw()}};
     const delM=id=>{menu=menu.filter(x=>x.id!==id);save();draw()};
-    function sell(){const m=menu.find(x=>x.id===+pi.value),q=+pq.value;if(!q||m.q<q)return toast('كمية غير كافية');m.q-=q;const e=pos.find(x=>x.id===m.id);if(e){e.q+=q;e.t+=m.p*q}else pos.push({id:m.id,n:m.n,q,t:m.p*q});save();draw();toast('تم البيع')}
+    function sell(){const m=menu.find(x=>x.id===+$('pi').value),q=+$('pq').value;if(!q||m.q<q)return toast('كمية غير كافية');m.q-=q;const e=pos.find(x=>x.id===m.id);if(e){e.q+=q;e.t+=m.p*q}else pos.push({id:m.id,n:m.n,q,t:m.p*q});save();draw();toast('تم البيع')}
   </script>
 </body>
 </html>
+
